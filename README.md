@@ -28,6 +28,8 @@ These choices are intentional; **copy this README** into each new pack so the st
 
 If you want **`/`** palette entries or Cursor to index project skills from disk **without** `@`-ing files, configure **`.cursor/`** yourself (symlink, copy, or Cursor’s UI). That is **optional** and **your** maintenance — the template does not ship automation for it.
 
+For a starter “power user” wiring kit (symlink/junction `.cursor/*` → `workflow/*`, or a tiny bridge rule you can paste), see `power_user/`.
+
 ### Memory (tiered, not “load everything”)
 
 - New facts go in **`memory/YYYY-MM-DD_short-slug.memory.md`** with optional YAML **`tags`** / **`domain`**.

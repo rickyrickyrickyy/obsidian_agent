@@ -1,0 +1,13 @@
+---
+description: Bridge rule: treat workflow/ as canonical for this pack.
+alwaysApply: true
+---
+
+# Bridge: `workflow/` is canonical
+
+This workspace uses an agent pack where `workflow/` is the **single source of truth**.
+
+1. Read and apply `workflow/rules/workflow-pack-bridge.mdc`.
+2. When a task fits, read the relevant playbook under `workflow/skills/**/SKILL.md` or `workflow/commands/*.md`.
+3. Do not maintain duplicate full rule bodies under `.cursor/`; keep canonical content in `workflow/`.
+
