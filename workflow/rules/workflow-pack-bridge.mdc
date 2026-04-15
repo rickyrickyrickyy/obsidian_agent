@@ -1,0 +1,37 @@
+---
+description: >-
+  Agent pack bridge — workflow/ is canonical; initialise agent; @ files or agent loads skills/commands when relevant.
+alwaysApply: true
+---
+
+# Agent pack — `workflow/` is canonical
+
+Use this when the workspace contains an **agent pack**: a folder with **`AGENT.md`** and **`workflow/`** (`workflow/rules/`, `workflow/skills/`, `workflow/commands/`).
+
+This file lives in **`workflow/rules/`** alongside the other pack rules.
+
+## Source of truth (read and edit here)
+
+- **Rules:** `workflow/rules/*.mdc` (including this file)
+- **Skills:** `workflow/skills/<skill-name>/SKILL.md`
+- **Commands (playbooks):** `workflow/commands/*.md`
+
+**Default usage:** The **agent** applies **`workflow/rules/*.mdc`** and opens **`workflow/skills/...`** or **`workflow/commands/...`** when the conversation calls for it. The **user** can **`@`-mention** any of those paths to force a playbook into context. **No** junctions or duplicate trees are required.
+
+**Power users:** To get native **`/`** commands or skills in Cursor, configure **`.cursor/commands`**, **`.cursor/skills`**, or **`.cursor/rules`** yourself (symlinks, copies, or Cursor settings) pointing at `workflow/` — optional.
+
+## Initialise agent (template packs)
+
+When the user asks to **initialise agent**, **initialise this pack**, **set up the agent**, **run agent setup**, **agent template setup**, or similar — and this pack contains **`AGENT.md`** — **read and execute** **`workflow/commands/initialise-agent.md`** from that pack’s root **end-to-end**.
+
+## What you must do (always)
+
+1. **Apply** every `workflow/rules/*.mdc` in this pack when acting for this agent. Pack root = directory containing `AGENT.md`.
+2. When a **skill** fits the task, read and follow **`workflow/skills/<name>/SKILL.md`** (or when the user **@**’s that file).
+3. When a **workflow command** playbook fits (or the user **@**’s it), follow **`workflow/commands/<name>.md`**.
+4. When **creating or updating** rules, skills, or commands for this agent, **write only under `workflow/`**.
+5. If several agent packs exist in the workspace, use the pack the user indicated or the one that contains the file under edit.
+
+## PDF / DOCX sources (reliable extraction)
+
+For **`.pdf`** and **`.docx`** that require accurate quoting (specs, tables, numbers), follow **`workflow/skills/read-source/SKILL.md`** and use **`workflow/scripts/read_source_file.py`**. Use the editor `Read` tool for `.md` / `.txt` / code — not as the sole evidence path for PDFs/Word when accuracy matters.

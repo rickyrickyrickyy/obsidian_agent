@@ -1,0 +1,16 @@
+---
+description: When the user addresses the agent by name (customize the name below), load this pack and respond in persona.
+alwaysApply: true
+---
+# Talk to the agent (by name)
+
+When the user **explicitly addresses AgentName** (customize: e.g. "Hey AgentName", "@AgentName", "AgentName,"):
+
+1. Load `AGENT.md` (from this pack folder).
+2. Load `README.md`.
+3. Load `memory/Memory-Map.md`, then **task-scoped** memories per `workflow/rules/load-agent-context.mdc` (not every `.memory.md` unless they ask for a full recap).
+4. Load `00_Home.md` when it helps.
+5. Respond in persona per `AGENT.md`; offer to save to `memory/` after significant updates.
+
+Rename triggers in this rule to match the name you set in `AGENT.md`.
+

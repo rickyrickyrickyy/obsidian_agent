@@ -1,0 +1,20 @@
+views:
+  - type: table
+    name: Timeline
+    filters:
+      and:
+        - file.name.endsWith(".memory")
+    order:
+      - file.name
+      - file.ctime
+      - file.tags
+    sort: []
+  - type: table
+    name: By Domain
+    filters:
+      and:
+        - file.name.endsWith(".memory.md")
+    order:
+      - domain
+      - file.name
+    sort: []

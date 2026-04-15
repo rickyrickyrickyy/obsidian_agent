@@ -1,0 +1,15 @@
+---
+description: When the user says "remember this" (or similar), store the summary in this pack's memory timeline.
+alwaysApply: true
+---
+# Remember — store in agent memory
+
+When the user wants to **remember** this conversation (or "save for the agent", "save to memory") in this workspace:
+
+1. Summarise into a concise markdown note with `##` headings and key facts/decisions.
+2. Add frontmatter `tags: [memory]` and optional `domain:` (see `memory/Memory-Map.md`) when it helps future routing.
+3. **Save to** `memory/YYYY-MM-DD_short-slug.memory.md` in this pack.
+4. Keep it short so tiered loading stays efficient.
+
+If the user meant a different repo or agent pack, confirm which folder should receive the file.
+

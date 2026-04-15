@@ -1,0 +1,16 @@
+---
+description: Load this agent pack context for project work — tiered memory, not every file every time.
+alwaysApply: true
+---
+# Load agent context (persistent memory)
+
+When the conversation involves **this project**, **decisions**, **structure**, or **how to work with the user**:
+
+1. **Always load** (in order): `AGENT.md`, `README.md`, `memory/Memory-Map.md`.
+2. **Memories (tiered):** From `Memory-Map.md`, read **High-value durable references** that fit the topic; **search** `memory/*.memory.md` for `domain:` / `tags:` / keywords. Load only those files plus any memory the user names.
+3. **Broaden** to more files or **all** `*.memory.md` oldest-first only if the user asks for full history / audit, the task spans many areas, or scoped reads leave gaps.
+4. Use `00_Home.md` and other hub notes when useful for navigation (especially in Obsidian).
+5. **Other git repos** in the workspace: resolve paths from workspace roots; do not assume fixed locations.
+
+You do not need to announce that you loaded context; apply it quietly.
+
